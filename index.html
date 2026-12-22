@@ -1,65 +1,27 @@
-<!DOCTYPE html><html>
-<head>
-<meta charset="UTF-8">
-<title>Judge Gavel Motion</title><style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    background: white;
-}
-.scene {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-}
-
-.base {
-    position: absolute;
-    width: 38%;
-    left: 50%;
-    top: 65%;
-    transform: translate(-50%, -50%);
-}
-
-.hammer {
-    position: absolute;
-    width: 43%;
-    left: 50%;
-    top: 20%;
-    transform-origin: 75% 85%;
-    animation: knock 1.2s infinite ease-in-out;
-}
-}
-
-@keyframes knock {
-    0%, 100% {
-        transform: translate(-50%, 0) rotate(0deg);
-    }
-
-    40% {
-        transform: translate(-50%, -15px) rotate(-8deg);
-    }
-
-    55% {
-        transform: translate(-50%, 100px) rotate(5deg);
-    }
-
-    70% {
-        transform: translate(-50%, 60px) rotate(2deg);
-    }
-}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Judge’s gavel animation</title>
+<meta name="claude:search" content="A looping 2D animation of a wooden judge’s gavel knocking on its sound block against a white 16:9 canvas. Courtroom hammer motion graphic.">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden}
+#stage img{position:absolute;width:641.08px;height:641.08px;max-width:none;user-select:none}
+#base{left:782.04px;top:403.05px}
+#hammer{left:533.11px;top:49.74px;transform-origin:13% 82.5%;transform:rotate(30deg);will-change:transform}
 </style></head><body>
-<div class="scene">
-    <img src="hakim2.png" class="base">
-    <img src="hakim1.png" class="hammer">
-</div>
-</body>
-</html>
+<div id="stage"><img id="base" src="hakim2.png" alt="Wooden sound block"><img id="hammer" src="hakim1.png" alt="Judge’s gavel"></div>
+<script>
+const stage=document.getElementById('stage'),hammer=document.getElementById('hammer');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const inOut=t=>(1-Math.cos(Math.PI*t))/2, accel=t=>t*t*t, out=t=>1-(1-t)*(1-t);
+// one knock = 3 s: [end time, end angle, easing]; 44deg = contact
+const keys=[[0.25,30,inOut],[1.15,8,inOut],[1.35,8,inOut],[1.65,44,accel],
+ [1.75,41.8,out],[1.85,44,accel],[1.90,43.5,out],[1.95,44,accel],[2.25,44,inOut],[3,30,inOut]];
+function angle(t){let t0=0,a0=30;for(const [t1,a1,e] of keys){if(t<t1)return a0+(a1-a0)*e((t-t0)/(t1-t0));t0=t1;a0=a1}return 30}
+let start;
+function frame(now){start??=now;hammer.style.transform=`rotate(${angle(((now-start)/1000)%3)}deg)`;requestAnimationFrame(frame)}
+Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>requestAnimationFrame(frame));
+</script></body></html>
