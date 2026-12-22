@@ -6,22 +6,24 @@
 <style>
 :root{color-scheme:light}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden}
-#stage img{position:absolute;width:641.08px;height:641.08px;max-width:none;user-select:none}
-#base{left:782.04px;top:403.05px}
-#hammer{left:533.11px;top:49.74px;transform-origin:13% 82.5%;transform:rotate(30deg);will-change:transform}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;width:min(100vw,177.78vh);height:56.25vw;height:min(56.25vw,100vh);overflow:hidden}
+#stage img{position:absolute;width:33.390%;height:auto;max-width:none;user-select:none}
+#base{left:40.731%;top:37.319%}
+#hammer{left:27.766%;top:4.606%;transform-origin:13% 82.5%;transform:rotate(30deg);will-change:transform}
+#hammer{animation:knock 3s infinite}
+@keyframes knock{
+0.00%{transform:rotate(30deg);animation-timing-function:ease-in-out}
+8.33%{transform:rotate(30deg);animation-timing-function:ease-in-out}
+38.33%{transform:rotate(8deg);animation-timing-function:ease-in-out}
+45.00%{transform:rotate(8deg);animation-timing-function:cubic-bezier(.32,0,.67,0)}
+55.00%{transform:rotate(44deg);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+58.33%{transform:rotate(41.8deg);animation-timing-function:cubic-bezier(.32,0,.67,0)}
+61.67%{transform:rotate(44deg);animation-timing-function:cubic-bezier(.33,1,.68,1)}
+63.33%{transform:rotate(43.5deg);animation-timing-function:cubic-bezier(.32,0,.67,0)}
+65.00%{transform:rotate(44deg);animation-timing-function:ease-in-out}
+75.00%{transform:rotate(44deg);animation-timing-function:ease-in-out}
+100.00%{transform:rotate(30deg);animation-timing-function:ease-in-out}
+}
 </style></head><body>
 <div id="stage"><img id="base" src="hakim2.png" alt="Wooden sound block"><img id="hammer" src="hakim1.png" alt="Judge’s gavel"></div>
-<script>
-const stage=document.getElementById('stage'),hammer=document.getElementById('hammer');
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
-addEventListener('resize',fit);fit();
-const inOut=t=>(1-Math.cos(Math.PI*t))/2, accel=t=>t*t*t, out=t=>1-(1-t)*(1-t);
-// one knock = 3 s: [end time, end angle, easing]; 44deg = contact
-const keys=[[0.25,30,inOut],[1.15,8,inOut],[1.35,8,inOut],[1.65,44,accel],
- [1.75,41.8,out],[1.85,44,accel],[1.90,43.5,out],[1.95,44,accel],[2.25,44,inOut],[3,30,inOut]];
-function angle(t){let t0=0,a0=30;for(const [t1,a1,e] of keys){if(t<t1)return a0+(a1-a0)*e((t-t0)/(t1-t0));t0=t1;a0=a1}return 30}
-let start;
-function frame(now){start??=now;hammer.style.transform=`rotate(${angle(((now-start)/1000)%3)}deg)`;requestAnimationFrame(frame)}
-Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>requestAnimationFrame(frame));
-</script></body></html>
+</body></html>
