@@ -1,0 +1,62 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<title>Judge Gavel Motion</title><style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+}
+
+.base {
+    position: absolute;
+    width: 420px;
+    left: 750px;
+    top: 560px;
+}
+
+.hammer {
+    position: absolute;
+    width: 480px;
+    left: 720px;
+    top: 250px;
+    transform-origin: 75% 85%;
+    animation: knock 1.2s infinite ease-in-out;
+}
+
+@keyframes knock {
+    0%, 35%, 100% {
+        transform: rotate(0deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-8deg) translateY(-35px);
+    }
+    65% {
+        transform: rotate(2deg) translateY(5px);
+    }
+    75% {
+        transform: rotate(-3deg) translateY(-8px);
+    }
+}
+</style></head><body>
+<div class="scene">
+    <img src="hakim2.png" class="base">
+    <img src="hakim1.png" class="hammer">
+</div>
+</body>
+</html>
