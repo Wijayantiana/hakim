@@ -13,28 +13,30 @@ body {
     overflow: hidden;
     background: white;
 }
-
 .scene {
     position: relative;
     width: 100vw;
     height: 100vh;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
 }
 
 .base {
     position: absolute;
-    width: 650px;
+    width: 38%;
     left: 50%;
-    top: 62%;
+    top: 65%;
     transform: translate(-50%, -50%);
 }
 
 .hammer {
     position: absolute;
-    width: 750px;
+    width: 43%;
     left: 50%;
-    top: 30%;
+    top: 20%;
     transform-origin: 75% 85%;
     animation: knock 1.2s infinite ease-in-out;
+}
 }
 
 @keyframes knock {
